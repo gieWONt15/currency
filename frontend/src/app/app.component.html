@@ -1,0 +1,73 @@
+<div style="max-width: 900px; margin: 40px auto; font-family: sans-serif; padding: 0 20px;">
+  <h1 style="color: #333;">System Kursów Walut</h1>
+
+  <!-- Sekcja pobierania danych z API NBP -->
+  <div style="background: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #ddd;">
+    <h3 style="margin-top: 0;">Pobierz dane z NBP (Zakres dat)</h3>
+    <div style="display: flex; gap: 15px; align-items: flex-end;">
+      <label>Data od:<br><input type="date" [(ngModel)]="startDate"
+          style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;"></label>
+      <label>Data do:<br><input type="date" [(ngModel)]="endDate"
+          style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;"></label>
+      <button (click)="fetchFromNbp()"
+        style="padding: 9px 15px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; height: 37px;">
+        Pobierz kursy za ten okres
+      </button>
+    </div>
+  </div>
+  <!-- Sekcja filtrów (Lata, Kwartały, Miesiące, Dni) -->
+  <div style="background: #eef2f5; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #c2d1db;">
+    <h3 style="margin-top: 0;">Zarządzaj widokiem</h3>
+    <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end;">
+      <label>Rok:<br><input type="text" [(ngModel)]="filterYear" (ngModelChange)="applyFilters()" placeholder="np. 2023"
+          style="padding: 5px; width: 80px;"></label>
+
+      <label>Kwartał:<br>
+        <select [(ngModel)]="filterQuarter" (ngModelChange)="applyFilters()" style="padding: 5px;">
+          <option value="">Wszystkie</option>
+          <option value="1">Q1</option>
+          <option value="2">Q2</option>
+          <option value="3">Q3</option>
+          <option value="4">Q4</option>
+        </select>
+      </label>
+
+      <label>Miesiąc:<br><input type="text" [(ngModel)]="filterMonth" (ngModelChange)="applyFilters()"
+          placeholder="1-12" style="padding: 5px; width: 60px;"></label>
+
+      <label>Dzień:<br><input type="text" [(ngModel)]="filterDay" (ngModelChange)="applyFilters()" placeholder="1-31"
+          style="padding: 5px; width: 60px;"></label>
+
+      <button (click)="resetFilters()"
+        style="padding: 6px 12px; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer; height: 30px;">
+        Resetuj filtry
+      </button>
+    </div>
+  </div>
+
+  <!-- Tabela wyników -->
+  <table style="width: 100%; border-collapse: collapse; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+    <thead>
+      <tr style="background-color: #343a40; color: white; text-align: left;">
+        <th style="padding: 12px; border-bottom: 2px solid #ddd;">Waluta</th>
+        <th style="padding: 12px; border-bottom: 2px solid #ddd;">Kod</th>
+        <th style="padding: 12px; border-bottom: 2px solid #ddd;">Data</th>
+        <th style="padding: 12px; border-bottom: 2px solid #ddd;">Kurs (PLN)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let rate of filteredRates" style="border-bottom: 1px solid #ddd; background-color: #fff;">
+        <td style="padding: 12px;">{{ rate.currency }}</td>
+        <td style="padding: 12px;"><strong>{{ rate.code }}</strong></td>
+        <td style="padding: 12px;">{{ rate.date }}</td>
+        <!-- Zapis z formatowaniem 4 miejsc po przecinku (w polskiej notacji) -->
+        <td style="padding: 12px;">{{ rate.rate | number:'1.4-4':'pl-PL' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="filteredRates.length === 0"
+    style="padding: 20px; text-align: center; color: #666; background: #fff; border: 1px solid #ddd; border-top: none;">
+    Brak danych do wyświetlenia. Wybierz datę roboczą (bez weekendów) i pobierz dane.
+  </div>
+</div>
