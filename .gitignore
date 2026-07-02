@@ -1,0 +1,14 @@
+# Node & Angular
+**/node_modules/
+**/dist/
+**/.angular/
+
+# Python
+**/__pycache__/
+**/.pytest_cache/
+**/*.pyc
+backend/test.db
+
+# Docker & OS
+.DS_Store
+pgdata/
